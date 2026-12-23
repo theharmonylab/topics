@@ -22,14 +22,21 @@ Changes:
 
 ## Test environments
 
-<!-- Replace with the environments you actually checked on. -->
-* local: macOS, R 4.x.x
+* local: macOS 27.0.1 (arm64), R 4.5.2
+<!-- TODO: not run yet. Run devtools::check_win_devel(), then uncomment:
 * win-builder: R-devel
+-->
 
 ## R CMD check results
 
-<!-- Replace with the results from devtools::check() / check_win_devel(). -->
-0 errors | 0 warnings | 0 notes
+0 errors | 0 warnings | 3 notes
+
+* checking CRAN incoming feasibility: four preprint URLs on osf.io redirect to
+  www.psyarxiv.org. The links work (status 200).
+* checking for future file timestamps: "unable to verify current time". This is
+  specific to the local check environment.
+* checking HTML version of manual: HTML validation was skipped because the local
+  version of HTML Tidy is too old.
 
 ## Reverse dependencies
 
