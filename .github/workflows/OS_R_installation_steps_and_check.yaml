@@ -27,6 +27,10 @@ jobs:
       RSPM: ${{ matrix.config.rspm }}
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       CODECOV_DEBUG: true
+      # Hugging Face model downloads in the text setup step time out at the
+      # 10-second default on GitHub runners
+      HF_HUB_DOWNLOAD_TIMEOUT: 120
+      HF_HUB_ETAG_TIMEOUT: 60
 
     steps:
       - uses: actions/checkout@v3
