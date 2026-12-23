@@ -2,15 +2,11 @@
 
 This release removes the dependency on 'textmineR'.
 
-CRAN notified us on 2026-10-01 that 'float' would be archived on 2026-10-21,
-together with its strong reverse dependencies. 'topics' depended on 'float'
-only through the chain textmineR -> text2vec -> rsparse -> float.
-
-<!-- Keep ONE of the two sentences below and delete the other. -->
-'topics' was archived on CRAN as a consequence; this submission fixes the
-reason for the archival.
-'topics' is currently on CRAN; this update removes its exposure to the
-archived 'float'.
+CRAN notified us on 2026-10-01 that 'float' would be archived, together with
+its strong reverse dependencies. 'topics' depended on 'float' only through the
+chain textmineR -> text2vec -> rsparse -> float. 'float' has since been fixed,
+but this update removes that chain so that 'topics' (and 'text', which imports
+it) no longer depends on it.
 
 Changes:
 * 'textmineR' is removed from Imports. Document-term matrices are now built
@@ -21,6 +17,8 @@ Changes:
 * No new dependencies are added.
 * Results are unchanged: document-term matrices and model outputs are
   identical to the previous version on the package's example data.
+* topicsTutorialData() now downloads a different tutorial dataset
+  (Hippocorpus, from Microsoft); 'httr' and 'arrow' are no longer suggested.
 
 ## Test environments
 
@@ -31,9 +29,7 @@ Changes:
 ## R CMD check results
 
 <!-- Replace with the results from devtools::check() / check_win_devel(). -->
-0 errors | 0 warnings | 1 note
-
-* This is an update / resubmission of an archived package (version 1.0.1).
+0 errors | 0 warnings | 0 notes
 
 ## Reverse dependencies
 
