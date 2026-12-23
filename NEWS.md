@@ -6,6 +6,14 @@
   order) and model results are unchanged. The only difference: a missing (`NA`)
   text in `topicsPredict(create_new_dtm = TRUE)` now gives an empty document
   instead of the token "NA".
+- `topicsTutorialData()` now downloads the Hippocorpus dataset from Microsoft
+  instead of the essays dataset from Hugging Face, and returns one recalled
+  story per participant (250-750 words by default), with `annotatorGender`
+  coded 0/1. This is a different dataset than the one in the publication's
+  supplementary material; the updated supplementary is at
+  <https://r-text.org/articles/visualizations.html>. New argument `data_dir`
+  to keep the download between sessions. 'httr' and 'arrow' are no longer
+  suggested.
 
 # topics 1.0
 - Harmonized with tutorial and submitted to CRAN. 

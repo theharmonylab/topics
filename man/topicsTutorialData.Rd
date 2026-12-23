@@ -9,24 +9,36 @@ topicsTutorialData(
   min_word_count = 250,
   max_word_count = 750,
   seed = 42,
-  verbose = TRUE
+  verbose = TRUE,
+  data_dir = file.path(tempdir(), "hippocorpus_data")
 )
 }
 \arguments{
-\item{sample_size}{(integer) The number of rows to return. Default is 1000.}
+\item{sample_size}{(integer) The number of stories to return. Default is 1000.}
 
-\item{min_word_count}{(integer) Minimum words per essay. Default is 250.}
+\item{min_word_count}{(integer) Minimum words per story. Default is 250.}
 
-\item{max_word_count}{(integer) Maximum words per essay. Default is 750.}
+\item{max_word_count}{(integer) Maximum words per story. Default is 750.}
 
 \item{seed}{(integer) Seed for reproducibility. Default is 42.}
 
 \item{verbose}{(boolean) Whether to print status messages. Default is TRUE.}
+
+\item{data_dir}{(string) Folder where the downloaded zip file and its
+contents are stored. Defaults to a folder in the R session's temporary
+directory, so the data are downloaded again in a new R session. Set a
+folder of your own (e.g., "hippocorpus_data") to download only once.}
 }
 \value{
-A processed tibble ready for topic modeling.
+A tibble of stories ready for topic modeling, with the column
+  \code{text} (the story), \code{word_count}, and \code{annotatorGender}
+  coded 0 (woman) and 1 (man), plus the other Hippocorpus columns.
 }
 \description{
-Downloads the Big5 Essays dataset from Hugging Face, filters by word count,
-and returns a sample of a specified size.
+Downloads the Hippocorpus dataset (Sap et al., 2022) from Microsoft, keeps
+recalled stories within a word-count range, and returns a sample with one
+story per participant. Note that this is a different dataset than the one
+used in the supplementary material of the publication; the updated
+supplementary is available at
+<https://r-text.org/articles/visualizations.html>.
 }

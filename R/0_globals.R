@@ -44,6 +44,6 @@ utils::globalVariables(c(
   "p_adjusted", 
   
   # topicsTutorialData
-  "WordCount", "text"
+  "text", "memType", "story", "word_count", "annotatorGender", "WorkerId"
   
 ))

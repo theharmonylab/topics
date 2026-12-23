@@ -55,9 +55,7 @@ Suggests:
     rmarkdown,
     testthat,
     covr,
-    vdiffr,
-    httr,
-    arrow
+    vdiffr
 VignetteBuilder: knitr
 Depends: R (>= 4.00)
 Config/roxygen2/version: 8.1.0
