@@ -2,21 +2,40 @@
 
 This release removes the dependency on 'textmineR'.
 
-CRAN notified us (2026-10-01) that 'float' will be archived on 2026-10-21, which
-would also archive its strong reverse dependencies. 'topics' was exposed only
-through textmineR -> text2vec -> rsparse -> float. 'textmineR' is now removed
-from Imports: document-term matrices are built with 'quanteda' (already in
-Imports), and the two small helpers previously used from 'textmineR' are
-implemented within 'topics'. Results are unchanged (identical document-term
-matrices and model outputs on the package's example data).
+CRAN notified us on 2026-10-01 that 'float' would be archived on 2026-10-21,
+together with its strong reverse dependencies. 'topics' depended on 'float'
+only through the chain textmineR -> text2vec -> rsparse -> float.
+
+<!-- Keep ONE of the two sentences below and delete the other. -->
+'topics' was archived on CRAN as a consequence; this submission fixes the
+reason for the archival.
+'topics' is currently on CRAN; this update removes its exposure to the
+archived 'float'.
+
+Changes:
+* 'textmineR' is removed from Imports. Document-term matrices are now built
+  with 'quanteda', which was already imported, and the two small helpers
+  previously used from 'textmineR' are implemented within 'topics'
+  (code adapted from 'textmineR', MIT license, with attribution in
+  Authors@R).
+* No new dependencies are added.
+* Results are unchanged: document-term matrices and model outputs are
+  identical to the previous version on the package's example data.
+
+## Test environments
+
+<!-- Replace with the environments you actually checked on. -->
+* local: macOS, R 4.x.x
+* win-builder: R-devel
 
 ## R CMD check results
 
-TODO before submitting: run R CMD check --as-cran locally and on win-builder
-(devtools::check_win_devel()) and replace this with the results, e.g.
-0 errors | 0 warnings | 1 note (the NOTE being the version update).
+<!-- Replace with the results from devtools::check() / check_win_devel(). -->
+0 errors | 0 warnings | 1 note
+
+* This is an update / resubmission of an archived package (version 1.0.1).
 
 ## Reverse dependencies
 
-'text' imports 'topics' and needs no changes; with this release it no longer
-depends on 'float' through 'topics'.
+'text' imports 'topics'. It needs no changes, and with this release it no
+longer depends on 'float' through 'topics'.
