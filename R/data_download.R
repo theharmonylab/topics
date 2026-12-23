@@ -3,9 +3,9 @@
 #' Downloads the Hippocorpus dataset (Sap et al., 2022) from Microsoft, keeps
 #' recalled stories within a word-count range, and returns a sample with one
 #' story per participant. Note that this is a different dataset than the one
-#' used in the supplementary material of the publication; the updated
-#' supplementary is available at
-#' <https://r-text.org/articles/visualizations.html>.
+#' used in the supplementary material of the publication. The updated
+#' supplementary material is available at <https://doi.org/10.31234/osf.io/nxfvr>,
+#' and the tutorial at <https://r-text.org/articles/visualizations.html>.
 #' @param sample_size (integer) The number of stories to return. Default is 1000.
 #' @param min_word_count (integer) Minimum words per story. Default is 250.
 #' @param max_word_count (integer) Maximum words per story. Default is 750.
@@ -33,7 +33,8 @@ topicsTutorialData <- function(
     message(colourise(paste0(
       "Note: this is the Hippocorpus dataset, which is a different dataset than ",
       "the one in the supplementary material of the publication. The updated ",
-      "supplementary is available at https://r-text.org/articles/visualizations.html"),
+      "supplementary material is available at https://doi.org/10.31234/osf.io/nxfvr ",
+      "and the tutorial at https://r-text.org/articles/visualizations.html"),
       "brown"))
   }
 

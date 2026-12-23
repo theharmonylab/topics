@@ -10,7 +10,8 @@
   instead of the essays dataset from Hugging Face, and returns one recalled
   story per participant (250-750 words by default), with `annotatorGender`
   coded 0/1. This is a different dataset than the one in the publication's
-  supplementary material; the updated supplementary is at
+  supplementary material; the updated supplementary material is at
+  <https://doi.org/10.31234/osf.io/nxfvr> and the tutorial at
   <https://r-text.org/articles/visualizations.html>. New argument `data_dir`
   to keep the download between sessions. 'httr' and 'arrow' are no longer
   suggested.

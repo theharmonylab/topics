@@ -40,11 +40,11 @@ test_that("topicsTutorialData processes a local Hippocorpus zip (no download)", 
     "stories met the criteria")
   testthat::expect_lt(nrow(df_all), 1000)
 
-  # The verbose message points to the updated supplementary
-  testthat::expect_message(
-    suppressWarnings(topics::topicsTutorialData(
-      sample_size = 5, verbose = TRUE, data_dir = data_dir)),
-    "r-text.org/articles/visualizations.html")
+  # The verbose message points to the updated supplementary and tutorial
+  msgs <- testthat::capture_messages(suppressWarnings(topics::topicsTutorialData(
+    sample_size = 5, verbose = TRUE, data_dir = data_dir)))
+  testthat::expect_true(any(grepl("doi.org/10.31234/osf.io/nxfvr", msgs, fixed = TRUE)))
+  testthat::expect_true(any(grepl("r-text.org/articles/visualizations.html", msgs, fixed = TRUE)))
 })
 
 
